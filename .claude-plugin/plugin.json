@@ -74,7 +74,7 @@
     "extra_tools": {
       "type": "string",
       "title": "Additional tools (optional)",
-      "description": "Specific tool names or types to add, comma-separated. Types: table, machine, user, app, interface, station, station-group, utility. Types never include delete tools. Example: station,listMachineTypes. Leave blank for none"
+      "description": "Specific tool names or types to add, comma-separated. Types: table, machine, user, app, interface, station, station-group, utility. Types never include admin tools (deletes, archives, user creation); use the Tool access dropdown for those. Example: station,listMachineTypes. Leave blank for none"
     }
   }
 }
