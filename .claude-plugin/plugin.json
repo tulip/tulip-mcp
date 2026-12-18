@@ -3,7 +3,7 @@
   "version": "1.4.0",
   "description": "Tulip MCP server — 71 tools for managing tables, stations, users, and machines against a Tulip instance. Includes guided skills for common workflows like managing tables, exploring an instance, and configuring stations.",
   "author": {
-    "name": "Brennan Reamer"
+    "name": "Tulip"
   },
   "repository": "https://github.com/tulip/tulip-mcp",
   "license": "Apache-2.0",
@@ -22,10 +22,49 @@
       "args": [
         "-y",
         "@tulip/mcp-server@1.4.0",
-        "--env",
-        "${CLAUDE_PLUGIN_DATA}/.env"
-      ]
+        "--no-env-file"
+      ],
+      "env": {
+        "TULIP_API_KEY": "${user_config.tulip_api_key}",
+        "TULIP_API_SECRET": "${user_config.tulip_api_secret}",
+        "TULIP_BASE_URL": "${user_config.tulip_base_url}",
+        "TULIP_WORKSPACE_ID": "${user_config.tulip_workspace_id}",
+        "ENABLED_TOOLS": "${user_config.enabled_tools}"
+      }
     }
   },
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "userConfig": {
+    "tulip_api_key": {
+      "type": "string",
+      "title": "Tulip API key",
+      "description": "API key created in your Tulip instance under Settings > API Keys",
+      "sensitive": true,
+      "required": true
+    },
+    "tulip_api_secret": {
+      "type": "string",
+      "title": "Tulip API secret",
+      "description": "The secret that goes with the API key",
+      "sensitive": true,
+      "required": true
+    },
+    "tulip_base_url": {
+      "type": "string",
+      "title": "Tulip instance URL",
+      "description": "The URL you use to open Tulip, for example https://my-company.tulip.co",
+      "required": true
+    },
+    "tulip_workspace_id": {
+      "type": "string",
+      "title": "Workspace ID (optional)",
+      "description": "The part of your Tulip URL after /w/. Required for Account API keys. Leave blank for Workspace API keys"
+    },
+    "enabled_tools": {
+      "type": "string",
+      "title": "Enabled tools (default: read-only)",
+      "description": "Leave blank for read-only. To allow changes, enter categories or tool names, comma-separated, such as read-only,write",
+      "default": "read-only"
+    }
+  }
 }

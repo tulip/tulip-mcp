@@ -19,8 +19,8 @@ function readNumber(name, fallback) {
  * Environment configuration class that handles all environment variable loading and validation
  */
 export class Environment {
-  constructor({ envPath: customEnvPath } = {}) {
-    this.loadEnvFile(customEnvPath);
+  constructor({ envPath: customEnvPath, skipEnvFile = false } = {}) {
+    if (!skipEnvFile) this.loadEnvFile(customEnvPath);
     this.loadConfiguration();
     this.validateConfiguration();
     this.logConfiguration();

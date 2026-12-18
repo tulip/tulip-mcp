@@ -23,8 +23,9 @@ const argv = minimist(process.argv.slice(2));
 
 // Start the server with error handling
 try {
-  // Pass the --env path if it exists
-  const server = new TulipMCPServer({ envPath: argv.env });
+  // --env <path> loads that file; --no-env-file skips .env loading entirely, for
+  // launchers that supply every setting through the process environment
+  const server = new TulipMCPServer({ envPath: argv.env, skipEnvFile: argv['env-file'] === false });
   server.run().catch((error) => {
     console.error('Failed to start server:', error);
     process.exit(1);

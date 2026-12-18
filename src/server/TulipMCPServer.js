@@ -26,14 +26,14 @@ const ANNOTATIONS = {
  * Main Tulip MCP Server class that orchestrates all components
  */
 export class TulipMCPServer {
-  constructor({ envPath } = {}) {
-    this.initializeComponents({ envPath });
+  constructor({ envPath, skipEnvFile } = {}) {
+    this.initializeComponents({ envPath, skipEnvFile });
     this.setupHandlers();
   }
 
-  initializeComponents({ envPath }) {
+  initializeComponents({ envPath, skipEnvFile }) {
     // Load environment configuration
-    this.environment = new Environment({ envPath });
+    this.environment = new Environment({ envPath, skipEnvFile });
 
     // Initialize tool definitions first (required by tool selection)
     this.toolDefinitions = new ToolDefinitions();
