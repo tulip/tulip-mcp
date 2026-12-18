@@ -1,10 +1,10 @@
 {
   "name": "tulip-marketplace",
   "owner": {
-    "name": "Brennan Reamer"
+    "name": "Tulip"
   },
   "metadata": {
-    "description": "Official marketplace for the Tulip MCP server plugin, which connects Claude Code to a Tulip instance."
+    "description": "Marketplace for the Tulip MCP server plugin, which connects Claude Code to a Tulip instance."
   },
   "plugins": [
     {

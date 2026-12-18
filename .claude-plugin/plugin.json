@@ -1,9 +1,9 @@
 {
   "name": "tulip",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Tulip MCP server — 71 tools for managing tables, stations, users, and machines against a Tulip instance. Includes guided skills for common workflows like managing tables, exploring an instance, and configuring stations.",
   "author": {
-    "name": "Brennan Reamer"
+    "name": "Tulip"
   },
   "repository": "https://github.com/tulip/tulip-mcp",
   "license": "Apache-2.0",
@@ -21,11 +21,60 @@
       "command": "npx",
       "args": [
         "-y",
-        "@tulip/mcp-server@1.4.0",
-        "--env",
-        "${CLAUDE_PLUGIN_DATA}/.env"
-      ]
+        "@tulip/mcp-server@1.5.0",
+        "--no-env-file"
+      ],
+      "env": {
+        "TULIP_API_KEY": "${user_config.tulip_api_key}",
+        "TULIP_API_SECRET": "${user_config.tulip_api_secret}",
+        "TULIP_BASE_URL": "${user_config.tulip_base_url}",
+        "TULIP_WORKSPACE_ID": "${user_config.tulip_workspace_id}",
+        "ENABLED_TOOLS": "${user_config.tool_access},${user_config.extra_tools}"
+      }
     }
   },
-  "skills": "./skills/"
+  "skills": "./skills/",
+  "userConfig": {
+    "tulip_api_key": {
+      "type": "string",
+      "title": "Tulip API key",
+      "description": "API key created in your Tulip instance under Settings > API Keys",
+      "sensitive": true,
+      "required": true
+    },
+    "tulip_api_secret": {
+      "type": "string",
+      "title": "Tulip API secret",
+      "description": "The secret that goes with the API key",
+      "sensitive": true,
+      "required": true
+    },
+    "tulip_base_url": {
+      "type": "string",
+      "title": "Tulip instance URL",
+      "description": "The URL you use to open Tulip, for example https://my-company.tulip.co",
+      "required": true
+    },
+    "tulip_workspace_id": {
+      "type": "string",
+      "title": "Workspace ID (optional)",
+      "description": "The part of your Tulip URL after /w/. Required for Account API keys. Leave blank for Workspace API keys"
+    },
+    "tool_access": {
+      "type": "string",
+      "title": "Tool access",
+      "description": "Which tools Claude can use. read-only can only read data; write can also create and update; admin adds deletes and other destructive tools",
+      "options": [
+        "read-only",
+        "read-only,write",
+        "read-only,write,admin"
+      ],
+      "default": "read-only"
+    },
+    "extra_tools": {
+      "type": "string",
+      "title": "Additional tools (optional)",
+      "description": "Specific tool names or types to add, comma-separated. Types: table, machine, user, app, interface, station, station-group, utility. Types never include admin tools (deletes, archives, user creation); use the Tool access dropdown for those. Example: station,listMachineTypes. Leave blank for none"
+    }
+  }
 }
