@@ -29,7 +29,7 @@
         "TULIP_API_SECRET": "${user_config.tulip_api_secret}",
         "TULIP_BASE_URL": "${user_config.tulip_base_url}",
         "TULIP_WORKSPACE_ID": "${user_config.tulip_workspace_id}",
-        "ENABLED_TOOLS": "${user_config.enabled_tools}"
+        "ENABLED_TOOLS": "${user_config.tool_access},${user_config.extra_tools}"
       }
     }
   },
@@ -60,11 +60,21 @@
       "title": "Workspace ID (optional)",
       "description": "The part of your Tulip URL after /w/. Required for Account API keys. Leave blank for Workspace API keys"
     },
-    "enabled_tools": {
+    "tool_access": {
       "type": "string",
-      "title": "Enabled tools (default: read-only)",
-      "description": "Leave blank for read-only. To allow changes, enter categories or tool names, comma-separated, such as read-only,write",
+      "title": "Tool access",
+      "description": "Which tools Claude can use. read-only can only read data; write can also create and update; admin adds deletes and other destructive tools",
+      "options": [
+        "read-only",
+        "read-only,write",
+        "read-only,write,admin"
+      ],
       "default": "read-only"
+    },
+    "extra_tools": {
+      "type": "string",
+      "title": "Additional tools (optional)",
+      "description": "Specific tool names or types to add, comma-separated. Types: table, machine, user, app, interface, station, station-group, utility. Types never include delete tools. Example: station,listMachineTypes. Leave blank for none"
     }
   }
 }

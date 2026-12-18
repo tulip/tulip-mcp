@@ -100,11 +100,11 @@ claude plugin marketplace add tulip/tulip-mcp
 claude plugin install tulip@tulip-marketplace
 ```
 
-When you enable the plugin, Claude Code asks for your Tulip API key, API secret and instance URL. It also asks for a workspace ID (needed for Account API keys, blank for Workspace API keys) and for the tools to enable. The key and secret are stored in Claude Code's credential store, not in a file. To change any of these later, run `/plugin configure tulip@tulip-marketplace`, then `/reload-plugins`.
+When you enable the plugin, Claude Code asks for your Tulip API key, API secret and instance URL. It also asks for a workspace ID (needed for Account API keys, blank for Workspace API keys) and for the level of tool access. The key and secret are stored in Claude Code's credential store, not in a file. To change any of these later, run `/plugin configure tulip@tulip-marketplace`, then `/reload-plugins`.
 
-By default the server exposes only the `read-only` tools (30 of the 71). To use the write and admin tools, set **Enabled tools** to something like `read-only,write` (leaving it blank means `read-only`). See [Tool Selection Configuration](#tool-selection-configuration) for all options.
+By default the server exposes only the `read-only` tools (30 of the 71). To use the write and admin tools, choose `read-only,write` or `read-only,write,admin` under **Tool access**. To add individual tools or types, list them under **Additional tools**. See [Tool Selection Configuration](#tool-selection-configuration) for all options.
 
-The plugin works in Claude Code (terminal, IDE extensions and the desktop app's Code tab). Chat and Cowork can't run it, because a local server that needs credentials isn't supported there.
+The plugin works in Claude Code 2.1.271 or later (terminal, IDE extensions and the desktop app's Code tab). Chat and Cowork can't run it, because a local server that needs credentials isn't supported there.
 
 ### What the plugin runs and sends
 
