@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.5.0] - 2026-12-18
 
 ### Changed
 - The Claude Code plugin asks for the Tulip API key, secret, instance URL, workspace ID and tool access when it is enabled (`userConfig`), and stores the key and secret in Claude Code's credential store. It no longer reads a `.env` file from the plugin data directory, and the `setup-credentials` skill is removed. Users upgrading from an earlier plugin version enter their values once when prompted, or with `/plugin configure tulip@tulip-marketplace`
